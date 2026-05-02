@@ -69,12 +69,16 @@ services:
     hostname: nifi
     ports:
       - "8443:8443"
+    dns:
+      - 8.8.8.8
+      - 8.8.4.4
     environment:
       - SINGLE_USER_CREDENTIALS_USERNAME=admin
       - SINGLE_USER_CREDENTIALS_PASSWORD=adminadminadmin
     volumes:
       - nifi_data:/opt/nifi/nifi-current/data
       - nifi_logs:/opt/nifi/nifi-current/logs
+      - nifi_conf:/opt/nifi/nifi-current/conf
     depends_on:
       - namenode
 
@@ -85,3 +89,8 @@ volumes:
   datanode3_data:
   nifi_data:
   nifi_logs:
+  nifi_conf:
+
+networks:
+  default:
+    driver: bridge
