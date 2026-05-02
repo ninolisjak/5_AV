@@ -82,6 +82,20 @@ services:
     depends_on:
       - namenode
 
+  jupyter:
+    image: quay.io/jupyter/scipy-notebook:latest
+    container_name: jupyter
+    hostname: jupyter
+    ports:
+      - "8888:8888"
+    environment:
+      - JUPYTER_ENABLE_LAB=yes
+      - JUPYTER_TOKEN=duckdb123
+    volumes:
+      - jupyter_data:/home/jovyan/work
+    depends_on:
+      - namenode
+
 volumes:
   namenode_data:
   datanode1_data:
@@ -90,6 +104,7 @@ volumes:
   nifi_data:
   nifi_logs:
   nifi_conf:
+  jupyter_data:
 
 networks:
   default:
